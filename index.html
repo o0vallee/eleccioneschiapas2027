@@ -240,8 +240,7 @@ const PCOL=m=>m.alcalde_partido&&COLOR[m.alcalde_partido]||null;
 const CASAS_RANK=Object.keys(D.rank);
 let view="preferencia",casa=CASAS_RANK[0];
 
-const CER=M.map(m=>m.pref&&m.pref.cerrado?m.pref:(m.apr&&m.apr.cerrado?m.apr:null)).find(Boolean);
-$("#corte").textContent="Corte: "+(CER?CER.mesTxt+" "+(CER.mes||D.mes_rank||"").slice(0,4)+" · mes cerrado":"mes en curso");
+{const [a,m]=D.mes_actual.split("-");$("#corte").textContent="Corte: "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]+" "+a+" · mes en curso";}
 $("#eyebrow").textContent=(D.proceso||"Proceso electoral")+" · Actualizado "+D.generado.split("-").reverse().join("/");
 
 function swatch(lider,segundo,empate,trend,ab){
